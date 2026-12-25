@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070a12" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="أبو عبيدة" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>سوبيرات أبو عبيدة — v8 (2027 Pro)</title>
+  <style>
+    :root {
+      --bg: #070a12;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(245, 197, 81, 0.14), transparent 42%),
+                 radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.08), transparent 36%);
+      --surface: rgba(16, 22, 34, 0.78);
+      --surface-solid: #101622;
+      --surface-2: rgba(24, 33, 50, 0.82);
+      --surface-3: rgba(34, 46, 68, 0.9);
+      --accent: #f0c252;
+      --accent-2: #d49d27;
+      --accent-soft: rgba(240, 194, 82, 0.16);
+      --accent-text: #070a12;
+      --text: #f5f7fc;
+      --muted: #93a3bd;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.16);
+      --warn: #f59e0b;
+      --warn-soft: rgba(245, 158, 11, 0.16);
+      --bad: #f43f5e;
+      --bad-soft: rgba(244, 63, 94, 0.16);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.16);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      --radius: 22px;
+      --radius-sm: 14px;
+      --nav-h: 76px;
+      --header-h: 66px;
+      --blur: blur(22px) saturate(165%);
+    }
+
+    body[data-theme="light"] {
+      --bg: #eef2f8;
+      --bg-grad: radial-gradient(circle at 12% 0%, rgba(196, 140, 14, 0.11), transparent 40%),
+                 radial-gradient(circle at 90% 10%, rgba(14, 165, 233, 0.09), transparent 36%);
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-solid: #ffffff;
+      --surface-2: rgba(241, 245, 249, 0.9);
+      --surface-3: #e2e8f0;
+      --accent: #b8840c;
+      --accent-2: #946805;
+      --accent-soft: rgba(184, 132, 12, 0.13);
+      --accent-text: #ffffff;
+      --text: #0f172a;
+      --muted: #5b6b82;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.15);
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    body[data-theme="emerald"] {
+      --bg: #04120f;
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.16), transparent 42%),
+                 radial-gradient(circle at 88% 12%, rgba(45, 212, 191, 0.09), transparent 38%);
+      --surface: rgba(10, 29, 24, 0.78);
+      --surface-solid: #0a1d18;
+      --surface-2: rgba(16, 42, 35, 0.82);
+      --surface-3: rgba(24, 58, 49, 0.9);
+      --accent: #10b981;
+      --accent-2: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.18);
+      --accent-text: #03110c;
+      --text: #ecfdf5;
+      --muted: #86b3a3;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-top: calc(var(--header-h) + env(safe-area-inset-top));
+      padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 28px);
+    }
+
+    /* Glass Header 2027 */
+    .app-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: calc(var(--header-h) + env(safe-area-inset-top));
+      padding-top: env(safe-area-inset-top);
+      padding-inline: 12px;
+      background: color-mix(in srgb, var(--surface-solid) 76%, transparent);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 220;
+    }
+
+    .brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+
+    .brand-logo {
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      border: 1.5px solid var(--accent);
+      background: linear-gradient(135deg, var(--accent-soft), transparent);
+      color: var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.92rem;
+      overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 6px 18px var(--accent-soft);
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .brand-text { min-width: 0; }
+    .brand-title {
+      font-size: 0.96rem; font-weight: 800; color: var(--accent);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      letter-spacing: -0.2px;
+    }
+    .brand-sub {
+      font-size: 0.7rem; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+
+    .icon-btn {
+      width: 36px; height: 36px;
+      border-radius: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 0.96rem;
+      transition: transform .12s ease, border-color .15s ease, background .15s ease;
+    }
+    .icon-btn:active { transform: scale(0.91); }
+    .icon-btn.save-btn {
+      border-color: rgba(34, 197, 94, 0.45);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+    .icon-btn.save-btn.dirty {
+      border-color: var(--warn);
+      background: var(--warn-soft);
+      color: var(--warn);
+      animation: pulseSave 1.6s infinite;
+    }
+    @keyframes pulseSave {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .app-container { max-width: 600px; margin: 0 auto; padding: 14px; }
+
+    .view { display: none; animation: fadeIn .22s cubic-bezier(.22,.9,.32,1); }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Banners */
+    .new-month-banner, .closed-month-banner {
+      display: none;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+    }
+    .new-month-banner {
+      background: linear-gradient(135deg, var(--accent-soft), var(--surface));
+      border: 1.5px solid var(--accent);
+    }
+    .closed-month-banner {
+      background: linear-gradient(135deg, var(--warn-soft), var(--surface));
+      border: 1.5px solid var(--warn);
+    }
+    .new-month-banner.show, .closed-month-banner.show { display: flex; }
+
+    /* Month Bar */
+    .month-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .month-nav { display: flex; align-items: center; gap: 6px; flex: 1; }
+    .month-nav-btn {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-weight: 800; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .month-bar input[type="month"], .month-bar input[type="date"] {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); border-radius: 11px; padding: 7px 10px;
+      font-size: 0.85rem; font-weight: 700; width: auto; flex: 1; text-align: center;
+    }
+    .month-badge {
+      font-size: 0.68rem; font-weight: 800; padding: 4px 8px; border-radius: 999px;
+      background: var(--ok-soft); color: var(--ok); white-space: nowrap;
+    }
+    .month-badge.closed { background: var(--warn-soft); color: var(--warn); }
+
+    /* Bento KPI Grid 2027 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex; flex-direction: column; gap: 6px;
+      position: relative; overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .kpi-card::after {
+      content: ""; position: absolute; top: -24px; left: -24px;
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--accent-soft); filter: blur(18px); pointer-events: none;
+    }
+    .kpi-card.ok::after { background: var(--ok-soft); }
+    .kpi-card.bad::after { background: var(--bad-soft); }
+    .kpi-card.info::after { background: var(--info-soft); }
+    .kpi-card.wide { grid-column: span 2; flex-direction: row; align-items: center; justify-content: space-between; }
+
+    .kpi-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.77rem; color: var(--muted); font-weight: 700;
+    }
+    .kpi-val { font-size: 1.24rem; font-weight: 900; color: var(--text); letter-spacing: -0.3px; }
+
+    /* Segmented Tabs */
+    .seg-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 5px; margin-bottom: 12px;
+    }
+    .seg-tabs.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .seg-btn {
+      border: none; border-radius: 12px; padding: 9px 10px;
+      background: transparent; color: var(--muted);
+      font-weight: 800; font-size: 0.78rem; cursor: pointer;
+      transition: all .18s ease;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-text);
+      box-shadow: 0 6px 16px var(--accent-soft);
+    }
+
+    /* Pills */
+    .pill-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 10px; }
+    .pill {
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); padding: 6px 13px; border-radius: 999px;
+      font-size: 0.77rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+    }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+
+    /* Cards */
+    .section-title {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin: 14px 2px 10px; font-size: 0.94rem; font-weight: 800; color: var(--accent);
+    }
+    .card, .item-card {
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 11px;
+      box-shadow: var(--shadow);
+    }
+    .item-card { display: flex; flex-direction: column; gap: 10px; }
+    .item-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .item-name { font-size: 0.97rem; font-weight: 800; }
+    .item-meta { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      padding: 4px 9px; border-radius: 999px; font-size: 0.73rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .chip-ok { background: var(--ok-soft); color: var(--ok); }
+    .chip-bad { background: var(--bad-soft); color: var(--bad); }
+    .chip-warn { background: var(--warn-soft); color: var(--warn); }
+    .chip-info { background: var(--info-soft); color: var(--info); }
+    .chip-accent { background: var(--accent-soft); color: var(--accent); }
+
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; font-weight: 700; }
+    input, select {
+      width: 100%;
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm); padding: 11px 12px;
+      font-size: 0.91rem; outline: none;
+      transition: border-color .15s ease;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .btn {
+      border: none; border-radius: var(--radius-sm);
+      padding: 11px 14px; font-weight: 800; font-size: 0.87rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      cursor: pointer; transition: transform .1s ease, opacity .15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-block { width: 100%; }
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--accent-text);
+      box-shadow: 0 6px 18px var(--accent-soft);
+    }
+    .btn-ok { background: var(--ok-soft); color: var(--ok); border: 1px solid rgba(34,197,94,.32); }
+    .btn-warn { background: var(--warn-soft); color: var(--warn); border: 1px solid rgba(245,158,11,.35); }
+    .btn-ghost { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-bad { background: var(--bad-soft); color: var(--bad); border: 1px solid rgba(244,63,94,.32); }
+    .btn-wa { background: rgba(37, 211, 102, 0.16); color: #25d366; border: 1px solid rgba(37, 211, 102, 0.38); }
+    body[data-theme="light"] .btn-wa { color: #128c7e; }
+    .btn-sm { padding: 7px 11px; font-size: 0.78rem; border-radius: 11px; }
+
+    /* Daily Attendance Buttons */
+    .att-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .att-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--muted);
+      border-radius: 12px; padding: 9px 4px;
+      font-size: 0.75rem; font-weight: 800; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .att-btn.active-P { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .att-btn.active-H { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+    .att-btn.active-A { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+    .att-btn.active-L { background: var(--info-soft); border-color: var(--info); color: var(--info); }
+
+    /* Vertical Calendar Attendance Matrix (NEW 2027) */
+    .matrix-wrap {
+      background: var(--surface);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .cal-list {
+      display: flex;
+      flex-direction: column;
+      max-height: 62vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .cal-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cal-row:last-child { border-bottom: none; }
+    .cal-row.is-today {
+      background: linear-gradient(90deg, transparent, var(--accent-soft));
+      border-right: 3px solid var(--accent);
+    }
+    .cal-row.is-fri { background: rgba(56, 189, 248, 0.05); }
+    .cal-date-box {
+      width: 56px;
+      min-width: 56px;
+      height: 52px;
+      border-radius: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+    }
+    .cal-row.is-today .cal-date-box {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+    }
+    .cal-day-num { font-size: 1.05rem; font-weight: 900; }
+    .cal-day-name { font-size: 0.67rem; font-weight: 700; opacity: 0.85; }
+    .cal-workers-grid {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .cal-w-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .08s ease;
+    }
+    .cal-w-chip:active { transform: scale(0.93); }
+    .cal-w-chip .st-dot {
+      width: 20px; height: 20px; border-radius: 7px;
+      background: rgba(255,255,255,0.06);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.72rem; font-weight: 900;
+    }
+    .cal-w-chip.st-P { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .cal-w-chip.st-H { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+    .cal-w-chip.st-A { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+    .cal-w-chip.st-L { background: var(--info-soft); border-color: var(--info); color: var(--info); }
+
+    .matrix-legend {
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      padding: 10px; background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      font-size: 0.73rem; color: var(--muted); font-weight: 700;
+    }
+
+    /* Limit Bar */
+    .limit-bar {
+      width: 100%; height: 7px; background: var(--surface-2);
+      border-radius: 999px; overflow: hidden; border: 1px solid var(--border);
+    }
+    .limit-fill { height: 100%; transition: width .25s ease; }
+
+    /* Floating Pill Bottom Nav 2027 */
+    .bottom-nav {
+      position: fixed;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      left: 12px; right: 12px;
+      max-width: 560px; margin: 0 auto;
+      height: 64px;
+      background: color-mix(in srgb, var(--surface-solid) 82%, transparent);
+      backdrop-filter: var(--blur);
+      -webkit-backdrop-filter: var(--blur);
+      border: 1px solid var(--border-strong);
+      border-radius: 26px;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 250;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+      padding-inline: 4px;
+    }
+    .nav-item {
+      background: transparent; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      font-size: 0.63rem; font-weight: 700; cursor: pointer; padding: 4px 1px;
+    }
+    .nav-item svg { width: 20px; height: 20px; stroke-width: 2; }
+    .nav-item.active { color: var(--accent); }
+    .nav-item.active .nav-icon-wrap {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      padding: 4px 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: calc(86px + env(safe-area-inset-bottom));
+      left: 14px; right: 14px;
+      max-width: 480px; margin: 0 auto;
+      background: var(--surface-solid); border: 1.5px solid var(--accent);
+      color: var(--text); padding: 12px 14px; border-radius: 16px;
+      display: none; align-items: center; gap: 8px; font-weight: 700; font-size: 0.85rem;
+      z-index: 600; box-shadow: 0 16px 36px rgba(0,0,0,.5);
+    }
+    .toast.alert { border-color: var(--bad); background: #7f1d1d; color: #fff; }
+    .toast.show { display: flex; }
+
+    /* PIN Lock Screen */
+    .pin-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px;
+    }
+    .pin-overlay.open { display: flex; }
+    .pin-dots { display: flex; gap: 12px; margin: 18px 0 24px; }
+    .pin-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid var(--accent); background: transparent;
+      transition: background .15s ease;
+    }
+    .pin-dot.filled { background: var(--accent); }
+    .pin-pad { display: grid; grid-template-columns: repeat(3, 72px); gap: 12px; }
+    .pin-key {
+      height: 62px; border-radius: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-size: 1.35rem; font-weight: 800; cursor: pointer;
+    }
+    .pin-key:active { background: var(--accent-soft); transform: scale(0.95); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.72);
+      z-index: 900; display: none; align-items: flex-end; justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #ffffff; color: #0f172a;
+      width: 100%; max-width: 580px;
+      border-radius: 26px 26px 0 0;
+      padding: 20px 18px 26px;
+      max-height: 90vh; overflow-y: auto;
+      animation: slideUp .18s ease;
+    }
+    @keyframes slideUp { from { transform: translateY(30px); opacity: .7; } to { transform: translateY(0); opacity: 1; } }
+    .slip-head {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #b8840c; padding-bottom: 10px; margin-bottom: 12px;
+    }
+    .slip-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.82rem; }
+    .slip-table th, .slip-table td { border: 1px solid #cbd5e1; padding: 7px 6px; text-align: right; vertical-align: middle; }
+    .slip-table th { background: #f1f5f9; font-weight: 800; }
+    .slip-total {
+      display: flex; justify-content: space-between;
+      background: #fef9e7; border: 1.5px solid #b8840c;
+      padding: 12px; border-radius: 12px; font-weight: 800; font-size: 1rem;
+    }
+    .del-row-btn {
+      background: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5;
+      border-radius: 8px; padding: 4px 8px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    }
+    .empty { text-align: center; color: var(--muted); padding: 26px 12px; font-size: 0.88rem; }
+
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        min-height: auto !important;
+      }
+      body * { visibility: hidden; }
+      .modal-backdrop, .modal, .modal * { visibility: visible; }
+      .modal-backdrop {
+        position: static !important;
+        background: none !important;
+        display: block !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .modal {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print { display: none !important; }
+      .slip-head {
+        border-bottom: 2px solid #0f172a !important;
+        padding-bottom: 8px !important;
+        margin-bottom: 10px !important;
+      }
+      .slip-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 10.5pt !important;
+        margin: 8px 0 !important;
+        page-break-inside: auto !important;
+      }
+      .slip-table thead { display: table-header-group !important; }
+      .slip-table tr { page-break-inside: avoid !important; page-break-after: auto !important; }
+      .slip-table th, .slip-table td {
+        border: 1px solid #334155 !important;
+        padding: 5px 6px !important;
+        text-align: center !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .slip-table th {
+        background: #e2e8f0 !important;
+        font-weight: 800 !important;
+      }
+      .slip-table tr:nth-child(even) td { background: #f8fafc !important; }
+      .slip-table tr.print-fri td { background: #e0f2fe !important; }
+      .slip-table tr.print-total-row td {
+        background: #fef9c3 !important;
+        font-weight: 900 !important;
+        border-top: 2px solid #0f172a !important;
+      }
+      .slip-total {
+        border: 2px solid #0f172a !important;
+        background: #f8fafc !important;
+        color: #000000 !important;
+        padding: 10px 12px !important;
+        margin-top: 10px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .print-footer {
+        display: flex !important;
+        justify-content: space-between;
+        margin-top: 18px;
+        font-size: 9.5pt;
+        color: #334155;
+      }
+    }
+  </style>
+</head>
+<body data-theme="dark">
+
+  <!-- PIN Lock Screen -->
+  <div class="pin-overlay" id="pinOverlay">
+    <div style="font-size:2.4rem;margin-bottom:6px;">🔐</div>
+    <div style="font-size:1.1rem;font-weight:900;color:var(--accent);" id="pinTitle">أدخل رمز القفل</div>
+    <div style="font-size:.8rem;color:var(--muted);margin-top:4px;" id="pinSubtitle">لحماية بيانات سوبيرات أبو عبيدة</div>
+    <div class="pin-dots" id="pinDots">
+      <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+    </div>
+    <div class="pin-pad">
+      <button class="pin-key" onclick="pinPress('1')">1</button>
+      <button class="pin-key" onclick="pinPress('2')">2</button>
+      <button class="pin-key" onclick="pinPress('3')">3</button>
+      <button class="pin-key" onclick="pinPress('4')">4</button>
+      <button class="pin-key" onclick="pinPress('5')">5</button>
+      <button class="pin-key" onclick="pinPress('6')">6</button>
+      <button class="pin-key" onclick="pinPress('7')">7</button>
+      <button class="pin-key" onclick="pinPress('8')">8</button>
+      <button class="pin-key" onclick="pinPress('9')">9</button>
+      <button class="pin-key" style="font-size:.9rem;" onclick="pinClear()">مسح</button>
+      <button class="pin-key" onclick="pinPress('0')">0</button>
+      <button class="pin-key" style="font-size:1rem;" onclick="pinBack()">⌫</button>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-logo" id="headerLogo">أع</div>
+      <div class="brand-text">
+        <div class="brand-title" id="headerShopName">سوبيرات أبو عبيدة</div>
+        <div class="brand-sub" id="headerShopSub">v8 • الإدارة الذكية 2027</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn save-btn" title="حفظ فوري قبل الخروج" onclick="manualSaveAll()" id="saveExitBtn">💾</button>
+      <button class="icon-btn" title="مزامنة سحابية (Google Sheets)" onclick="cloudSyncPull(true)" id="syncBtn">🔄</button>
+      <button class="icon-btn" title="تغيير الثيم" onclick="cycleTheme()" id="themeBtn">🌙</button>
+      <button class="icon-btn" title="تفعيل/كتم الصوت" onclick="toggleSound()" id="soundBtn">🔔</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+
+    <!-- Auto New-Month Alert Banner -->
+    <div class="new-month-banner" id="newMonthBanner">
+      <div style="font-size:.82rem;line-height:1.5;">
+        <strong style="color:var(--accent);">✨ بدأ شهر جديد!</strong><br/>
+        <span id="newMonthBannerText">تم تجهيز جدول الشهر الحالي مع حفظ أرشيف الشهور السابقة.</span>
+      </div>
+      <button class="btn btn-accent btn-sm" onclick="dismissNewMonthBanner()">حسناً</button>
+    </div>
+
+    <!-- Closed Month Notice Banner -->
+    <div class="closed-month-banner" id="closedMonthBanner">
+      <div style="font-size:.82rem;line-height:1.45;">
+        <strong style="color:var(--warn);">🔒 شهر مغلق ومؤرشف (<span id="closedBannerMonth"></span>)</strong><br/>
+        <span style="color:var(--muted);">هذا الشهر مقفل لحماية الحسابات.</span>
+      </div>
+      <button class="btn btn-warn btn-sm" onclick="reopenMonth($('monthPicker').value)">🔓 فتح</button>
+    </div>
+
+    <!-- 1. Home / Dashboard -->
+    <section id="view-home" class="view active">
+      <div class="month-bar">
+        <div class="month-nav">
+          <button class="month-nav-btn" onclick="shiftMonth(-1)">◀</button>
+          <input type="month" id="monthPicker" onchange="onMonthChanged()" />
+          <button class="month-nav-btn" onclick="shiftMonth(1)">▶</button>
+        </div>
+        <span class="month-badge" id="monthStatusBadge">نشط</span>
+        <button class="btn btn-accent btn-sm" onclick="openNewMonthModal()">✨ جديد</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card ok">
+          <div class="kpi-top"><span>أيام الحضور</span><span>✅</span></div>
+          <div class="kpi-val" id="kpiPresent">0</div>
+        </div>
+        <div class="kpi-card bad">
+          <div class="kpi-top"><span>الغيابات</span><span>❌</span></div>
+          <div class="kpi-val" id="kpiAbsent">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>صافي الرواتب</span><span>💵</span></div>
+          <div class="kpi-val" id="kpiNet" style="color:var(--accent)">0 دج</div>
+        </div>
+        <div class="kpi-card info">
+          <div class="kpi-top"><span>ديون الزبائن</span><span>📒</span></div>
+          <div class="kpi-val" id="kpiClientsDebt">0 دج</div>
+        </div>
+        <div class="kpi-card wide">
+          <div>
+            <div class="kpi-top" style="margin-bottom:3px;"><span>صافي الصندوق (هذا الشهر)</span></div>
+            <div class="kpi-val" id="kpiCashNet" style="color:var(--ok)">0 دج</div>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="jumpView('caisse')">💰 الصندوق</button>
+        </div>
+      </div>
+
+      <div class="section-title">
+        <span>كشف رواتب الشهر (<span id="homeMonthLabel"></span>)</span>
+        <button class="btn btn-ghost btn-sm" onclick="exportCSV()">📄 CSV</button>
+      </div>
+      <div id="payrollList"></div>
+    </section>
+
+    <!-- 2. Attendance (Daily + Vertical Calendar + Log) -->
+    <section id="view-pointage" class="view">
+      <div class="seg-tabs">
+        <button class="seg-btn active" id="tabBtnDaily" onclick="switchAttTab('daily')">⚡ يومي</button>
+        <button class="seg-btn" id="tabBtnMatrix" onclick="switchAttTab('matrix')">📅 رزنامة</button>
+        <button class="seg-btn" id="tabBtnLog" onclick="switchAttTab('log')">📋 السجل</button>
+      </div>
+
+      <!-- Daily -->
+      <div id="att-daily-wrap">
+        <div class="month-bar">
+          <span style="font-size:.82rem;font-weight:700;color:var(--muted);">🗓️ التاريخ</span>
+          <input type="date" id="pointageDate" onchange="renderPointage()" />
+          <button class="btn btn-ok btn-sm" onclick="markAllPresent()">✅ الكل</button>
+        </div>
+        <div id="pointageList"></div>
+      </div>
+
+      <!-- Vertical Calendar Matrix -->
+      <div id="att-matrix-wrap" style="display:none;">
+        <div class="month-bar">
+          <div class="month-nav">
+            <button class="month-nav-btn" onclick="shiftMonth(-1)">◀</button>
+            <input type="month" id="matrixMonthPicker" onchange="syncMonthFromMatrix()" />
+            <button class="month-nav-btn" onclick="shiftMonth(1)">▶</button>
+          </div>
+          <button class="btn btn-accent btn-sm" onclick="openPrintableMatrix()">🖨️</button>
+        </div>
+        <div style="margin-bottom:10px;">
+          <select id="matrixWorkerFilter" onchange="renderAttendanceMatrix()">
+            <option value="all">👷 عرض كل العمال</option>
+          </select>
+        </div>
+        <div class="matrix-wrap">
+          <div class="cal-list" id="attendanceMatrix"></div>
+          <div class="matrix-legend">
+            <span>اضغط على العامل لتغيير حالته:</span>
+            <span style="color:var(--ok);">ح = حاضر</span>
+            <span style="color:var(--warn);">ن = نصف</span>
+            <span style="color:var(--bad);">غ = غائب</span>
+            <span style="color:var(--info);">ع = عطلة</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Log -->
+      <div id="att-log-wrap" style="display:none;">
+        <div class="month-bar">
+          <div class="month-nav">
+            <button class="month-nav-btn" onclick="shiftMonth(-1)">◀</button>
+            <input type="month" id="logMonthPicker" onchange="syncMonthFromLog()" />
+            <button class="month-nav-btn" onclick="shiftMonth(1)">▶</button>
+          </div>
+        </div>
+        <div style="margin-bottom:8px;">
+          <select id="logWorkerFilter" onchange="renderAttendanceLog()">
+            <option value="all">👷 كل العمال</option>
+          </select>
+        </div>
+        <div class="pill-row">
+          <button class="pill active" id="af-all" onclick="setAttLogFilter('all')">الكل</button>
+          <button class="pill" id="af-P" onclick="setAttLogFilter('P')">✅ حضور</button>
+          <button class="pill" id="af-A" onclick="setAttLogFilter('A')">❌ غياب</button>
+          <button class="pill" id="af-H" onclick="setAttLogFilter('H')">🌓 نصف</button>
+          <button class="pill" id="af-L" onclick="setAttLogFilter('L')">🏖️ عطلة</button>
+        </div>
+        <div id="attLogSummary" class="chips" style="margin-bottom:10px;"></div>
+        <div id="attendanceLogList"></div>
+      </div>
+    </section>
+
+    <!-- 3. Caisse (Sales, Expenses & Suppliers) -->
+    <section id="view-caisse" class="view">
+      <div class="seg-tabs cols-2">
+        <button class="seg-btn active" id="tabBtnCaisse" onclick="switchCaisseTab('caisse')">💰 الصندوق</button>
+        <button class="seg-btn" id="tabBtnSuppliers" onclick="switchCaisseTab('suppliers')">🚚 الموردون</button>
+      </div>
+
+      <!-- Caisse Sub-view -->
+      <div id="caisse-main-wrap">
+        <div class="kpi-grid">
+          <div class="kpi-card ok">
+            <div class="kpi-top"><span>المداخيل</span><span>📈</span></div>
+            <div class="kpi-val" id="csIncome">0 دج</div>
+          </div>
+          <div class="kpi-card bad">
+            <div class="kpi-top"><span>المصاريف</span><span>📉</span></div>
+            <div class="kpi-val" id="csExpense">0 دج</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title" style="margin:0 0 10px;"><span>➕ تسجيل حركة صندوق</span></div>
+          <div class="form-grid">
+            <div class="form-row-2">
+              <div class="field"><label>النوع</label><select id="csType"><option value="in">مدخول (+)</option><option value="out">مصروف (-)</option></select></div>
+              <div class="field"><label>المبلغ (دج)</label><input id="csAmount" type="number" placeholder="5000" /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="field"><label>التاريخ</label><input id="csDate" type="date" /></div>
+              <div class="field"><label>ملاحظة</label><input id="csNote" placeholder="مبيعات اليوم / كهرباء" /></div>
+            </div>
+            <button class="btn btn-accent btn-block" onclick="addCaisseTx()">حفظ في الصندوق</button>
+          </div>
+        </div>
+        <div class="section-title"><span>حركات الصندوق (<span id="csMonthLabel"></span>)</span></div>
+        <div id="caisseList"></div>
+      </div>
+
+      <!-- Suppliers Sub-view -->
+      <div id="caisse-sup-wrap" style="display:none;">
+        <div class="card">
+          <div class="section-title" style="margin:0 0 10px;"><span>➕ إضافة مورد (Fournisseur)</span></div>
+          <div class="form-grid">
+            <div class="form-row-2">
+              <div class="field"><label>اسم المورد</label><input id="spName" placeholder="مثال: موزع الحليب" /></div>
+              <div class="field"><label>الهاتف</label><input id="spPhone" type="tel" placeholder="05 / 06 / 07" /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="field"><label>المبلغ المستحق (دج)</label><input id="spAmount" type="number" placeholder="12000" /></div>
+              <div class="field"><label>تاريخ الاستحقاق</label><input id="spDue" type="date" /></div>
+            </div>
+            <div class="field"><label>ملاحظة / رقم الفاتورة</label><input id="spNote" placeholder="فاتورة سلع" /></div>
+            <button class="btn btn-accent btn-block" onclick="addSupplierBill()">+ حفظ فاتورة المورد</button>
+          </div>
+        </div>
+        <div class="section-title"><span>فواتير الموردين</span></div>
+        <div id="suppliersList"></div>
+      </div>
+    </section>
+
+    <!-- 4. Clients Credit Book -->
+    <section id="view-clients" class="view">
+      <div class="card">
+        <div class="section-title" style="margin:0 0 10px;"><span>➕ إضافة زبون جديد</span></div>
+        <div class="form-grid">
+          <div class="form-row-2">
+            <div class="field"><label>الاسم</label><input id="cName" placeholder="اسم الزبون" /></div>
+            <div class="field"><label>الهاتف</label><input id="cPhone" type="tel" placeholder="05 / 06 / 07" /></div>
+          </div>
+          <div class="field"><label>الحد الأقصى للدين (دج)</label><input id="cLimit" type="number" value="10000" /></div>
+          <button class="btn btn-accent btn-block" onclick="addClient()">+ حفظ الزبون</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin:0 0 10px;"><span>💳 تسجيل دين أو تسديد</span></div>
+        <div class="form-grid">
+          <div class="field"><label>الزبون</label><select id="txClient"></select></div>
+          <div class="form-row-2">
+            <div class="field"><label>النوع</label><select id="txType"><option value="credit">دين (+)</option><option value="payment">تسديد (-)</option></select></div>
+            <div class="field"><label>المبلغ (دج)</label><input id="txAmount" type="number" placeholder="1500" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="field"><label>التاريخ</label><input id="txDate" type="date" /></div>
+            <div class="field"><label>ملاحظة</label><input id="txNote" placeholder="سلع / دفعة" /></div>
+          </div>
+          <button class="btn btn-accent btn-block" onclick="addClientTx()">حفظ العملية</button>
+        </div>
+      </div>
+
+      <div class="section-title"><span>📒 أرصدة الزبائن</span></div>
+      <div style="margin-bottom:8px;">
+        <input type="search" id="clientSearch" placeholder="🔍 بحث فوري بالاسم أو الهاتف..." oninput="renderClients()" />
+      </div>
+      <div class="pill-row">
+        <button class="pill active" id="cf-all" onclick="setClientFilter('all')">الكل</button>
+        <button class="pill" id="cf-debt" onclick="setClientFilter('debt')">لديهم دين</button>
+        <button class="pill" id="cf-over" onclick="setClientFilter('over')">متجاوز السقف 🚨</button>
+        <button class="pill" id="cf-late" onclick="setClientFilter('late')">متأخر (+30 يوم)</button>
+      </div>
+      <div id="clientsList"></div>
+    </section>
+
+    <!-- 5. Workers & Worker Debts & Bonuses -->
+    <section id="view-workers" class="view">
+      <div class="card">
+        <div class="section-title" style="margin:0 0 10px;"><span>👷 إضافة عامل</span></div>
+        <div class="form-grid">
+          <div class="form-row-2">
+            <div class="field"><label>الاسم</label><input id="wName" placeholder="مثال: ياسر" /></div>
+            <div class="field"><label>المنصب</label><input id="wRole" placeholder="caissier" /></div>
+          </div>
+          <div class="form-row-2">
+            <div class="field"><label>تاريخ البدء</label><input id="wStartDate" type="date" /></div>
+            <div class="field"><label>نظام الأجر</label><select id="wType"><option value="monthly">شهري (÷30)</option><option value="daily">يومي</option></select></div>
+          </div>
+          <div class="form-row-2">
+            <div class="field"><label>قيمة الأجر (دج)</label><input id="wWage" type="number" placeholder="32000 أو 1500" /></div>
+            <div class="field"><label>الهاتف (واتساب)</label><input id="wPhone" type="tel" placeholder="05 / 06 / 07" /></div>
+          </div>
+          <button class="btn btn-accent btn-block" onclick="addWorker()">+ إضافة العامل</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin:0 0 10px;"><span>💸 دين / تسبيق أو ⭐ مكافأة</span></div>
+        <div class="form-grid">
+          <div class="form-row-2">
+            <div class="field"><label>العامل</label><select id="debtWorker"></select></div>
+            <div class="field"><label>النوع</label><select id="debtKind"><option value="debt">دين / تسبيق (-)</option><option value="bonus">مكافأة / إضافي (+)</option></select></div>
+          </div>
+          <div class="form-row-2">
+            <div class="field"><label>المبلغ (دج)</label><input id="debtAmount" type="number" placeholder="2000" /></div>
+            <div class="field"><label>التاريخ</label><input id="debtDate" type="date" /></div>
+          </div>
+          <div class="field"><label>السبب (التفاصيل)</label><input id="debtNote" placeholder="تسبيق / ساعات إضافية" /></div>
+          <button class="btn btn-accent btn-block" onclick="addWorkerDebt()">+ حفظ العملية</button>
+        </div>
+      </div>
+
+      <div class="section-title"><span>قائمة العمال</span></div>
+      <div id="workersList"></div>
+    </section>
+
+    <!-- 6. Settings -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <div class="section-title" style="margin:0 0 10px;"><span>🎨 مظهر التطبيق</span></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <button class="btn btn-ghost btn-sm" onclick="setTheme('dark')">🌙 ملكي</button>
+          <button class="btn btn-ghost btn-sm" onclick="setTheme('light')">☀️ فاتح</button>
+          <button class="btn btn-ghost btn-sm" onclick="setTheme('emerald')">🌿 زمردي</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin:0 0 10px;"><span>🔐 الأمان وقفل التطبيق (PIN)</span></div>
+        <div class="form-grid">
+          <div class="item-meta" id="pinStatusText">غير مفعّل حالياً.</div>
+          <div class="form-row-2">
+            <button class="btn btn-accent btn-sm" onclick="setupPinPrompt()">تعيين / تغيير رمز PIN</button>
+            <button class="btn btn-bad btn-sm" onclick="disablePin()">إلغاء القفل</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin:0 0 10px;"><span>🏪 هوية السوبيرات</span></div>
+        <div class="form-grid">
+          <div class="field"><label>اسم السوبيرات</label><input id="cfgName" /></div>
+          <div class="field"><label>العنوان</label><input id="cfgAddr" /></div>
+          <div class="field"><label>الشعار / الصورة</label><input type="file" accept="image/*" onchange="uploadLogo(event)" /></div>
+          <button class="btn btn-accent btn-block" onclick="saveSettings()">حفظ الهوية</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin:0 0 10px;"><span>☁️ المزامنة السحابية (Google Sheets)</span></div>
+        <div class="form-grid">
+          <div class="item-meta" id="cloudStatusText" style="line-height:1.5;">مربوط بسحابة Google Sheets للمزامنة التلقائية.</div>
+          <div class="form-row-2">
+            <button class="btn btn-accent btn-sm" onclick="cloudSyncPull(true)">⬇️ جلب من السحابة</button>
+            <button class="btn btn-ok btn-sm" onclick="cloudSyncPush(true)">⬆️ رفع للسحابة</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin:0 0 10px;"><span>🗂️ أرشيف الشهور المغلقة</span></div>
+        <div id="closedMonthsList"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title" style="margin:0 0 10px;"><span>💾 النسخ الاحتياطي</span></div>
+        <div class="form-grid">
+          <button class="btn btn-ghost btn-block" onclick="exportBackup()">تصدير نسخة احتياطية JSON</button>
+          <label class="btn btn-ghost btn-block" style="cursor:pointer;">
+            استيراد نسخة JSON
+            <input type="file" accept=".json" hidden onchange="importBackup(event)" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Bottom Nav 2027 (6 Tabs) -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="home">
+      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+      <span>الرئيسية</span>
+    </button>
+    <button class="nav-item" data-view="pointage">
+      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></span>
+      <span>الحضور</span>
+    </button>
+    <button class="nav-item" data-view="caisse">
+      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="6" width="20" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg></span>
+      <span>الصندوق</span>
+    </button>
+    <button class="nav-item" data-view="clients">
+      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+      <span>الديون</span>
+    </button>
+    <button class="nav-item" data-view="workers">
+      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></span>
+      <span>العمال</span>
+    </button>
+    <button class="nav-item" data-view="settings">
+      <span class="nav-icon-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+      <span>الإعدادات</span>
+    </button>
+  </nav>
+
+  <!-- Modal & Toast -->
+  <div class="modal-backdrop" id="slipModal" onclick="if(event.target===this)closeSlip()">
+    <div class="modal" id="slipContent"></div>
+  </div>
+  <div class="toast" id="toast"><span id="toastIcon">🔔</span><span id="toastText"></span></div>
+
+  <script>
+    const DB_NAME = "AbouObeidaMobile_DB";
+    const LS_KEY = "AbouObeidaMobile_Fallback";
+    const CLOUD_URL = "https://script.google.com/macros/s/AKfycbztM7A27nycRFTuA1pR72IGvU4lOgrLM75tzutzh4-w0UJTIyAxK1jCclCJSW2mCzaWSA/exec";
+    const $ = id => document.getElementById(id);
+
+    const THEMES = ["dark", "light", "emerald"];
+    const THEME_ICON = { dark: "🌙", light: "☀️", emerald: "🌿" };
+    const THEME_META = { dark: "#070a12", light: "#eef2f8", emerald: "#04120f" };
+    const WEEKDAYS_FULL = ["الأحد", "الإثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+    const ST_CYCLE = ["", "P", "H", "A", "L"];
+    const ST_LABEL = { "": "·", P: "ح", H: "ن", A: "غ", L: "ع" };
+
+    let db = null;
+    let activeAttTab = "daily";
+    let activeCaisseTab = "caisse";
+    let attLogFilter = "all";
+    let clientFilter = "all";
+    let isDirty = false;
+    let _cloudPushTimer = null;
+    let _pinBuffer = "";
+
+    let state = {
+      theme: "dark",
+      sound: true,
+      pinCode: "",
+      lastActiveMonth: "",
+      closedMonths: {},
+      settings: { shopName: "سوبيرات أبو عبيدة", address: "الشعيبة، تيبازة", logo: "" },
+      workers: [],
+      attendance: {},
+      attendanceMeta: {},
+      debts: [],
+      bonuses: [],
+      clients: [],
+      clientTx: [],
+      caisse: [],
+      suppliers: []
+    };
+
+    function nowTime() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function esc(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function playSound(kind = "info") {
+      if (!state.sound) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator(), gain = ctx.createGain(), t = ctx.currentTime;
+        if (kind === "limit") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(240, t); osc.frequency.setValueAtTime(190, t + .14);
+          gain.gain.setValueAtTime(.14, t); gain.gain.exponentialRampToValueAtTime(.001, t + .4);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + .42);
+        } else {
+          osc.type = kind === "debt" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(kind === "debt" ? 587 : 660, t);
+          osc.frequency.setValueAtTime(kind === "debt" ? 440 : 880, t + .11);
+          gain.gain.setValueAtTime(.11, t); gain.gain.exponentialRampToValueAtTime(.001, t + .26);
+          osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + .28);
+        }
+      } catch {}
+    }
+
+    function notify(msg, kind = "info") {
+      const el = $("toast");
+      el.classList.toggle("alert", kind === "limit");
+      $("toastIcon").textContent = kind === "limit" ? "🚨" : "🔔";
+      $("toastText").textContent = msg;
+      el.classList.add("show");
+      playSound(kind);
+      clearTimeout(notify._t);
+      notify._t = setTimeout(() => el.classList.remove("show"), kind === "limit" ? 3600 : 2400);
+    }
+
+    function markDirty(d) {
+      isDirty = d;
+      const btn = $("saveExitBtn");
+      if (btn) btn.classList.toggle("dirty", d);
+    }
+
+    function openDB() {
+      return new Promise((res) => {
+        try {
+          if (!window.indexedDB) return res(false);
+          const r = indexedDB.open(DB_NAME, 1);
+          r.onupgradeneeded = e => { if (!e.target.result.objectStoreNames.contains("store")) e.target.result.createObjectStore("store"); };
+          r.onsuccess = () => { db = r.result; res(true); };
+          r.onerror = () => res(false);
+        } catch { res(false); }
+      });
+    }
+
+    const dbGet = k => new Promise(r => {
+      if (!db) return r(null);
+      try { const q = db.transaction("store").objectStore("store").get(k); q.onsuccess = () => r(q.result); q.onerror = () => r(null); } catch { r(null); }
+    });
+
+    const dbSet = (k, v) => new Promise(r => {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(v)); } catch {}
+      if (!db) return r(true);
+      try { const tx = db.transaction("store", "readwrite"); tx.objectStore("store").put(v, k); tx.oncomplete = () => r(true); tx.onerror = () => r(false); } catch { r(false); }
+    });
+
+    function setSyncIcon(status) {
+      const btn = $("syncBtn");
+      if (!btn) return;
+      btn.textContent = status === "syncing" ? "⏳" : status === "ok" ? "✅" : status === "err" ? "⚠️" : "🔄";
+      if (status === "ok" || status === "err") {
+        clearTimeout(setSyncIcon._t);
+        setSyncIcon._t = setTimeout(() => { if ($("syncBtn")) $("syncBtn").textContent = "🔄"; }, 2200);
+      }
+    }
+
+    async function cloudSyncPush(manual = false) {
+      if (!CLOUD_URL || !navigator.onLine) {
+        if (manual) notify("تم الحفظ محلياً (لا يوجد إنترنت للرفع)", "limit");
+        return false;
+      }
+      setSyncIcon("syncing");
+      try {
+        await fetch(CLOUD_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(state) });
+        setSyncIcon("ok");
+        markDirty(false);
+        const st = $("cloudStatusText");
+        if (st) st.textContent = `✅ آخر حفظ ورفع: ${new Date().toISOString().slice(0,10)} (${nowTime()})`;
+        if (manual) notify("تم حفظ ورفع جميع البيانات للسحابة ✅");
+        return true;
+      } catch {
+        setSyncIcon("err");
+        if (manual) notify("تم الحفظ محلياً، تعذر الرفع للسحابة", "limit");
+        return false;
+      }
+    }
+
+    async function cloudSyncPull(manual = false) {
+      if (!CLOUD_URL || !navigator.onLine) {
+        if (manual) notify("لا يوجد اتصال بالإنترنت حالياً", "limit");
+        return false;
+      }
+      setSyncIcon("syncing");
+      try {
+        const res = await fetch(CLOUD_URL + "?t=" + Date.now(), { method: "GET", redirect: "follow" });
+        const data = await res.json();
+        if (data && !data.empty && (Array.isArray(data.workers) || Array.isArray(data.clients))) {
+          state = {
+            ...state, ...data,
+            closedMonths: data.closedMonths || {},
+            attendanceMeta: data.attendanceMeta || {},
+            bonuses: data.bonuses || [],
+            caisse: data.caisse || [],
+            suppliers: data.suppliers || [],
+            settings: { ...state.settings, ...(data.settings || {}) }
+          };
+          await dbSet("state", state);
+          applyBrand(); renderAll(); setSyncIcon("ok"); markDirty(false);
+          if (manual) notify("تم تحديث البيانات من Google Sheets ✅");
+          return true;
+        } else {
+          setSyncIcon("ok");
+          if (manual) notify("السحابة فارغة حالياً — اضغط 💾 للحفظ والرفع");
+          return false;
+        }
+      } catch {
+        setSyncIcon("err");
+        if (manual) notify("تعذر جلب البيانات من السحابة", "limit");
+        return false;
+      }
+    }
+
+    const persist = async () => {
+      markDirty(true);
+      await dbSet("state", state);
+      clearTimeout(_cloudPushTimer);
+      _cloudPushTimer = setTimeout(() => { cloudSyncPush(false); }, 900);
+    };
+
+    async function manualSaveAll() {
+      await dbSet("state", state);
+      await cloudSyncPush(true);
+    }
+
+    // Auto save on page hide / exit
+    window.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") {
+        try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch {}
+        if (isDirty && navigator.onLine && navigator.sendBeacon) {
+          try { navigator.sendBeacon(CLOUD_URL, new Blob([JSON.stringify(state)], { type: "text/plain" })); } catch {}
+        }
+      }
+    });
+
+    // PIN Lock
+    function showPinOverlay() {
+      if (!state.pinCode) return;
+      _pinBuffer = "";
+      updatePinDots();
+      $("pinOverlay").classList.add("open");
+    }
+    function updatePinDots() {
+      document.querySelectorAll("#pinDots .pin-dot").forEach((d, i) => d.classList.toggle("filled", i < _pinBuffer.length));
+    }
+    function pinPress(num) {
+      if (_pinBuffer.length >= 4) return;
+      _pinBuffer += num;
+      updatePinDots();
+      if (_pinBuffer.length === 4) {
+        if (_pinBuffer === state.pinCode) {
+          $("pinOverlay").classList.remove("open");
+          _pinBuffer = "";
+          playSound("info");
+        } else {
+          notify("رمز PIN غير صحيح!", "limit");
+          _pinBuffer = "";
+          setTimeout(updatePinDots, 150);
+        }
+      }
+    }
+    function pinBack() { _pinBuffer = _pinBuffer.slice(0, -1); updatePinDots(); }
+    function pinClear() { _pinBuffer = ""; updatePinDots(); }
+    async function setupPinPrompt() {
+      const p = prompt("أدخل رمز PIN مكوّن من 4 أرقام لقفل التطبيق:");
+      if (p === null) return;
+      if (!/^\d{4}$/.test(p.trim())) return alert("يجب أن يكون الرمز 4 أرقام فقط.");
+      state.pinCode = p.trim();
+      await persist();
+      renderPinStatus();
+      notify("تم تفعيل قفل التطبيق برمز PIN 🔐");
+    }
+    async function disablePin() {
+      if (!state.pinCode) return notify("القفل غير مفعّل");
+      if (!confirm("إلغاء قفل التطبيق برمز PIN؟")) return;
+      state.pinCode = "";
+      await persist();
+      renderPinStatus();
+      notify("تم إلغاء قفل التطبيق");
+    }
+    function renderPinStatus() {
+      const el = $("pinStatusText");
+      if (el) el.textContent = state.pinCode ? "🔐 القفل مفعّل (سيطلب الرمز عند فتح التطبيق)." : "غير مفعّل حالياً.";
+    }
+
+    // Theme & Sound
+    async function setTheme(next) {
+      state.theme = next;
+      document.body.dataset.theme = next;
+      $("themeBtn").textContent = THEME_ICON[next];
+      const meta = $("metaThemeColor");
+      if (meta) meta.setAttribute("content", THEME_META[next] || "#070a12");
+      await persist();
+    }
+    async function cycleTheme() { await setTheme(THEMES[(THEMES.indexOf(state.theme) + 1) % THEMES.length]); }
+    async function toggleSound() { state.sound = !state.sound; $("soundBtn").textContent = state.sound ? "🔔" : "🔕"; await persist(); }
+
+    // Navigation
+    function jumpView(viewName) {
+      document.querySelectorAll(".nav-item").forEach(x => x.classList.toggle("active", x.dataset.view === viewName));
+      document.querySelectorAll(".view").forEach(x => x.classList.toggle("active", x.id === "view-" + viewName));
+      renderAll();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelectorAll(".nav-item").forEach(btn => btn.addEventListener("click", () => jumpView(btn.dataset.view)));
+
+    // Months
+    function addMonths(ym, delta) {
+      const [y, m] = ym.split("-").map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    }
+    function shiftMonth(delta) {
+      const next = addMonths($("monthPicker").value, delta);
+      $("monthPicker").value = next;
+      $("matrixMonthPicker").value = next;
+      if ($("logMonthPicker")) $("logMonthPicker").value = next;
+      onMonthChanged();
+    }
+    function syncMonthFromMatrix() { $("monthPicker").value = $("matrixMonthPicker").value; onMonthChanged(); }
+    function syncMonthFromLog() { $("monthPicker").value = $("logMonthPicker").value; onMonthChanged(); }
+    function onMonthChanged() {
+      const ym = $("monthPicker").value;
+      $("matrixMonthPicker").value = ym;
+      if ($("logMonthPicker")) $("logMonthPicker").value = ym;
+      const curDay = ($("pointageDate").value || "").slice(8, 10) || "01";
+      $("pointageDate").value = `${ym}-${String(Math.min(Number(curDay), daysInMonth(ym))).padStart(2, "0")}`;
+      renderAll();
+    }
+    function dismissNewMonthBanner() { $("newMonthBanner").classList.remove("show"); }
+    const daysInMonth = ym => { const [y, m] = ym.split("-").map(Number); return new Date(y, m, 0).getDate(); };
+    function isMonthClosed(ym) { return !!(state.closedMonths && state.closedMonths[ym]); }
+    async function ensureMonthOpen(ym) {
+      if (!isMonthClosed(ym)) return true;
+      if (confirm(`الشهر (${ym}) مغلق. هل تريد إعادة فتحه للتعديل؟`)) { await reopenMonth(ym, true); return true; }
+      return false;
+    }
+    async function reopenMonth(ym, skip = false) {
+      if (!skip && !confirm(`إعادة فتح شهر ${ym} للتعديل؟`)) return;
+      delete state.closedMonths[ym];
+      await persist(); renderAll(); notify(`تمت إعادة فتح شهر ${ym} 🔓`);
+    }
+    function openNewMonthModal() {
+      const ym = $("monthPicker").value, nextYm = addMonths(ym, 1);
+      $("slipContent").innerHTML = `
+        <div class="slip-head"><div><strong>✨ بدء شهر جديد</strong><br/><small>إغلاق ${ym} وبدء ${nextYm}</small></div></div>
+        <div style="font-size:.86rem;line-height:1.7;">سيُحفظ أرشيف شهر <strong>${ym}</strong> بالكامل ويبدأ جدول حضور <strong>${nextYm}</strong> فارغاً وجاهزاً.</div>
+        <div style="display:flex;gap:8px;margin-top:16px;">
+          <button class="btn btn-ghost" style="flex:1" onclick="closeSlip()">إلغاء</button>
+          <button class="btn btn-accent" style="flex:2" onclick="confirmStartNewMonth('${ym}','${nextYm}')">🚀 بدء ${nextYm}</button>
+        </div>`;
+      $("slipModal").classList.add("open");
+    }
+    async function confirmStartNewMonth(ym, nextYm) {
+      let totNet = 0; state.workers.forEach(w => totNet += calcWorkerMonth(w, ym).net);
+      state.closedMonths[ym] = { closedAt: new Date().toISOString().slice(0,10), totalNet: totNet };
+      state.lastActiveMonth = nextYm;
+      await persist();
+      $("monthPicker").value = nextYm; $("matrixMonthPicker").value = nextYm; $("pointageDate").value = `${nextYm}-01`;
+      closeSlip(); renderAll(); notify(`تم بدء شهر ${nextYm} ✨`);
+    }
+
+    // Tabs
+    function switchAttTab(tab) {
+      activeAttTab = tab;
+      ["Daily","Matrix","Log"].forEach(k => $("tabBtn"+k).classList.toggle("active", tab === k.toLowerCase()));
+      $("att-daily-wrap").style.display = tab === "daily" ? "block" : "none";
+      $("att-matrix-wrap").style.display = tab === "matrix" ? "block" : "none";
+      $("att-log-wrap").style.display = tab === "log" ? "block" : "none";
+      if (tab === "matrix") renderAttendanceMatrix();
+      else if (tab === "log") renderAttendanceLog();
+      else renderPointage();
+    }
+    function switchCaisseTab(tab) {
+      activeCaisseTab = tab;
+      $("tabBtnCaisse").classList.toggle("active", tab === "caisse");
+      $("tabBtnSuppliers").classList.toggle("active", tab === "suppliers");
+      $("caisse-main-wrap").style.display = tab === "caisse" ? "block" : "none";
+      $("caisse-sup-wrap").style.display = tab === "suppliers" ? "block" : "none";
+      renderCaisse();
+    }
+    function setAttLogFilter(f) {
+      attLogFilter = f;
+      ["all","P","A","H","L"].forEach(k => $("af-"+k).classList.toggle("active", k === f));
+      renderAttendanceLog();
+    }
+
+    function seniority(s) {
+      if (!s) return "—";
+      const d = new Date(s), n = new Date(), m = (n.getFullYear()-d.getFullYear())*12 + (n.getMonth()-d.getMonth());
+      return m < 1 ? "أقل من شهر" : `${Math.floor(m/12)?Math.floor(m/12)+" سنة ":""}${m%12} شهر`;
+    }
+
+    function calcWorkerMonth(w, ym) {
+      const tot = daysInMonth(ym);
+      let P = 0, H = 0, A = 0, L = 0;
+      for (let d = 1; d <= tot; d++) {
+        const st = state.attendance[`${ym}-${String(d).padStart(2,"0")}`]?.[w.id];
+        if (st === "P") P++; else if (st === "H") H++; else if (st === "A") A++; else if (st === "L") L++;
+      }
+      const eff = P + L + H * 0.5;
+      const daily = w.type === "monthly" ? w.wage / 30 : w.wage;
+      const gross = Math.round(eff * daily);
+      const debts = state.debts.filter(x => x.workerId === w.id && (x.date||"").startsWith(ym)).reduce((s,x)=>s+Number(x.amount),0);
+      const bonuses = (state.bonuses||[]).filter(x => x.workerId === w.id && (x.date||"").startsWith(ym)).reduce((s,x)=>s+Number(x.amount),0);
+      const allDebts = state.debts.filter(x => x.workerId === w.id).reduce((s,x)=>s+Number(x.amount),0);
+      return { P, H, A, L, eff, daily, gross, debts, bonuses, allDebts, net: gross + bonuses - debts };
+    }
+
+    async function setAttendance(workerId, st, customDate) {
+      const date = customDate || $("pointageDate").value;
+      if (!(await ensureMonthOpen(date.slice(0,7)))) return;
+      if (!state.attendance[date]) state.attendance[date] = {};
+      if (!state.attendanceMeta[date]) state.attendanceMeta[date] = {};
+      if (!st || state.attendance[date][workerId] === st) {
+        delete state.attendance[date][workerId]; delete state.attendanceMeta[date][workerId];
+      } else {
+        state.attendance[date][workerId] = st; state.attendanceMeta[date][workerId] = nowTime();
+      }
+      await persist(); renderPointage();
+      if (activeAttTab === "matrix") renderAttendanceMatrix();
+      if (activeAttTab === "log") renderAttendanceLog();
+      renderHome(); playSound("info");
+    }
+
+    async function cycleCellAttendance(workerId, date) {
+      if (!(await ensureMonthOpen(date.slice(0,7)))) return;
+      const cur = state.attendance[date]?.[workerId] || "";
+      const next = ST_CYCLE[(ST_CYCLE.indexOf(cur)+1) % ST_CYCLE.length];
+      if (!state.attendance[date]) state.attendance[date] = {};
+      if (!state.attendanceMeta[date]) state.attendanceMeta[date] = {};
+      if (!next) { delete state.attendance[date][workerId]; delete state.attendanceMeta[date][workerId]; }
+      else { state.attendance[date][workerId] = next; state.attendanceMeta[date][workerId] = nowTime(); }
+      await persist(); renderAttendanceMatrix(); renderHome(); playSound("info");
+    }
+
+    async function markAllPresent() {
+      if (!state.workers.length) return notify("أضف عمالاً أولاً");
+      const date = $("pointageDate").value;
+      if (!(await ensureMonthOpen(date.slice(0,7)))) return;
+      if (!state.attendance[date]) state.attendance[date] = {};
+      if (!state.attendanceMeta[date]) state.attendanceMeta[date] = {};
+      const t = nowTime();
+      state.workers.forEach(w => { state.attendance[date][w.id] = "P"; state.attendanceMeta[date][w.id] = t; });
+      await persist(); renderPointage(); renderHome(); notify(`تم تسجيل الجميع حاضرين (${t}) ✅`);
+    }
+
+    // Vertical Calendar Matrix Render
+    function renderAttendanceMatrix() {
+      const ym = $("monthPicker").value;
+      $("matrixMonthPicker").value = ym;
+      const container = $("attendanceMatrix");
+      if (!state.workers.length) {
+        container.innerHTML = `<div class="empty">أضف عمالاً أولاً لعرض الرزنامة العمودية.</div>`;
+        return;
+      }
+      const tot = daysInMonth(ym);
+      const [Y, M] = ym.split("-").map(Number);
+      const todayStr = new Date().toISOString().slice(0, 10);
+      const wf = $("matrixWorkerFilter") ? $("matrixWorkerFilter").value : "all";
+      const workers = wf === "all" ? state.workers : state.workers.filter(w => w.id === wf);
+
+      let html = "";
+      for (let d = 1; d <= tot; d++) {
+        const dtStr = `${ym}-${String(d).padStart(2, "0")}`;
+        const wdIdx = new Date(Y, M - 1, d).getDay();
+        const wdName = WEEKDAYS_FULL[wdIdx];
+        const isToday = dtStr === todayStr;
+        const isFri = wdIdx === 5;
+
+        const chips = workers.map(w => {
+          const st = state.attendance[dtStr]?.[w.id] || "";
+          return `<button class="cal-w-chip ${st ? 'st-'+st : ''}" onclick="cycleCellAttendance('${w.id}','${dtStr}')">
+            <span>${esc(w.name)}</span>
+            <span class="st-dot">${ST_LABEL[st]}</span>
+          </button>`;
+        }).join("");
+
+        html += `
+          <div class="cal-row ${isToday ? 'is-today' : ''} ${isFri ? 'is-fri' : ''}">
+            <div class="cal-date-box">
+              <div class="cal-day-num">${d}</div>
+              <div class="cal-day-name">${wdName}</div>
+            </div>
+            <div class="cal-workers-grid">${chips}</div>
+          </div>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderAttendanceLog() {
+      const ym = $("monthPicker").value;
+      if ($("logMonthPicker")) $("logMonthPicker").value = ym;
+      const wf = $("logWorkerFilter") ? $("logWorkerFilter").value : "all";
+      const container = $("attendanceLogList");
+      const map = Object.fromEntries(state.workers.map(w => [w.id, w]));
+      const entries = []; let cP=0,cA=0,cH=0,cL=0;
+      Object.keys(state.attendance||{}).filter(dt=>dt.startsWith(ym)).sort((a,b)=>b.localeCompare(a)).forEach(dt=>{
+        Object.keys(state.attendance[dt]||{}).forEach(wid=>{
+          const w = map[wid]; if(!w || (wf!=="all" && wid!==wf)) return;
+          const st = state.attendance[dt][wid]; if(!st) return;
+          if(st==="P")cP++; else if(st==="A")cA++; else if(st==="H")cH++; else if(st==="L")cL++;
+          if(attLogFilter!=="all" && st!==attLogFilter) return;
+          entries.push({ date:dt, worker:w, status:st, time:state.attendanceMeta?.[dt]?.[wid]||"" });
+        });
+      });
+      $("attLogSummary").innerHTML = `<span class="chip chip-ok">✅ ${cP}</span><span class="chip chip-bad">❌ ${cA}</span><span class="chip chip-warn">🌓 ${cH}</span><span class="chip chip-info">🏖️ ${cL}</span>`;
+      const stInfo = { P:{l:"حاضر",c:"chip-ok"}, H:{l:"نصف",c:"chip-warn"}, A:{l:"غائب",c:"chip-bad"}, L:{l:"عطلة",c:"chip-info"} };
+      container.innerHTML = entries.length ? entries.map(e=>{
+        const i = stInfo[e.status]||{l:e.status,c:"chip-accent"};
+        return `<div class="item-card" style="padding:11px 13px;"><div class="item-row"><div><div class="item-name">${esc(e.worker.name)}</div><div class="item-meta">📅 ${e.date} ${e.time?"• 🕒 "+e.time:""}</div></div><div style="display:flex;gap:6px;align-items:center;"><span class="chip ${i.c}">${i.l}</span><button class="btn btn-bad btn-sm" style="padding:5px 8px;" onclick="setAttendance('${e.worker.id}','${e.status}','${e.date}')">🗑️</button></div></div></div>`;
+      }).join("") : `<div class="empty">لا توجد سجلات.</div>`;
+    }
+
+    function openPrintableMatrix() {
+      const ym = $("monthPicker").value, tot = daysInMonth(ym);
+      const [Y, M] = ym.split("-").map(Number);
+      const wf = $("matrixWorkerFilter") ? $("matrixWorkerFilter").value : "all";
+      const workers = wf === "all" ? state.workers : state.workers.filter(w => w.id === wf);
+      let rows = "";
+      for (let d = 1; d <= tot; d++) {
+        const dt = `${ym}-${String(d).padStart(2,"0")}`;
+        const wdIdx = new Date(Y, M - 1, d).getDay();
+        const wdName = WEEKDAYS_FULL[wdIdx];
+        const isFri = wdIdx === 5;
+        const cols = workers.map(w => {
+          const st = state.attendance[dt]?.[w.id] || "";
+          return `<td>${st ? ST_LABEL[st] : "—"}</td>`;
+        }).join("");
+        rows += `<tr class="${isFri ? 'print-fri' : ''}"><td style="font-weight:800;">${d}</td><td>${wdName}</td>${cols}</tr>`;
+      }
+      const totalsRow = workers.map(w => {
+        const c = calcWorkerMonth(w, ym);
+        return `<td>ح:${c.P} | غ:${c.A} | ن:${c.H} | ع:${c.L}</td>`;
+      }).join("");
+      const head = workers.map(w => `<th>${esc(w.name)}</th>`).join("");
+      $("slipContent").innerHTML = `
+        <div class="slip-head">
+          <div>
+            <strong style="font-size:1.15rem;">${esc(state.settings.shopName)}</strong><br/>
+            <small>جدول الحضور الشهري (A4) • ${ym}</small>
+          </div>
+          <small style="text-align:left;">ح: حاضر | ن: نصف<br/>غ: غائب | ع: عطلة</small>
+        </div>
+        <table class="slip-table">
+          <thead><tr><th style="width:44px;">اليوم</th><th style="width:76px;">الأسبوع</th>${head}</tr></thead>
+          <tbody>
+            ${rows}
+            <tr class="print-total-row"><td colspan="2">المجموع</td>${totalsRow}</tr>
+          </tbody>
+        </table>
+        <div class="print-footer" style="display:none;">
+          <span>تاريخ الطباعة: ${new Date().toISOString().slice(0,10)}</span>
+          <span>توقيع المسؤول: ___________________</span>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;" class="no-print">
+          <button class="btn btn-ghost" style="flex:1" onclick="closeSlip()">إغلاق</button>
+          <button class="btn btn-accent" style="flex:1" onclick="window.print()">🖨️ طباعة A4</button>
+        </div>`;
+      $("slipModal").classList.add("open");
+    }
+
+    // Caisse & Suppliers
+    async function addCaisseTx() {
+      const type = $("csType").value, amount = Number($("csAmount").value), date = $("csDate").value, note = $("csNote").value.trim();
+      if (!amount || !date) return alert("أدخل المبلغ والتاريخ.");
+      state.caisse.push({ id: "cs_"+Date.now(), type, amount, date, time: nowTime(), note });
+      await persist(); $("csAmount").value=""; $("csNote").value="";
+      notify(type==="in"?`مدخول: ${amount.toLocaleString()} دج`:`مصروف: ${amount.toLocaleString()} دج`);
+      renderAll();
+    }
+    async function deleteCaisseTx(id) {
+      if (!confirm("حذف هذه الحركة؟")) return;
+      state.caisse = state.caisse.filter(x => x.id !== id);
+      await persist(); renderAll();
+    }
+    async function addSupplierBill() {
+      const name = $("spName").value.trim(), phone = $("spPhone").value.trim(), amount = Number($("spAmount").value), due = $("spDue").value, note = $("spNote").value.trim();
+      if (!name || !amount) return alert("أدخل اسم المورد والمبلغ.");
+      state.suppliers.push({ id: "sp_"+Date.now(), name, phone, amount, due, note, paid: false });
+      await persist(); $("spName").value=""; $("spAmount").value=""; $("spNote").value="";
+      notify("تمت إضافة فاتورة المورد 🚚"); renderCaisse();
+    }
+    async function toggleSupplierPaid(id) {
+      const s = state.suppliers.find(x => x.id === id); if (!s) return;
+      s.paid = !s.paid; await persist(); renderCaisse();
+    }
+    async function deleteSupplier(id) {
+      if (!confirm("حذف فاتورة المورد؟")) return;
+      state.suppliers = state.suppliers.filter(x => x.id !== id); await persist(); renderCaisse();
+    }
+    function renderCaisse() {
+      const ym = $("monthPicker").value;
+      $("csMonthLabel").textContent = ym;
+      const list = (state.caisse||[]).filter(x => (x.date||"").startsWith(ym)).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+      let inc=0, exp=0;
+      list.forEach(x => x.type==="in" ? inc+=Number(x.amount) : exp+=Number(x.amount));
+      $("csIncome").textContent = inc.toLocaleString()+" دج";
+      $("csExpense").textContent = exp.toLocaleString()+" دج";
+      $("caisseList").innerHTML = list.length ? list.map(x=>`
+        <div class="item-card" style="padding:11px 13px;"><div class="item-row">
+          <div><div class="item-name">${esc(x.note||(x.type==="in"?"مدخول":"مصروف"))}</div><div class="item-meta">📅 ${x.date} • 🕒 ${x.time||""}</div></div>
+          <div style="display:flex;align-items:center;gap:8px;"><strong style="color:${x.type==="in"?"var(--ok)":"var(--bad)"}">${x.type==="in"?"+":"-"} ${Number(x.amount).toLocaleString()}</strong><button class="btn btn-bad btn-sm" style="padding:4px 8px;" onclick="deleteCaisseTx('${x.id}')">🗑️</button></div>
+        </div></div>`).join("") : `<div class="empty">لا توجد حركات في هذا الشهر.</div>`;
+
+      const spList = state.suppliers||[];
+      $("suppliersList").innerHTML = spList.length ? spList.map(s=>`
+        <div class="item-card">
+          <div class="item-row">
+            <div><div class="item-name">${esc(s.name)}</div><div class="item-meta">${esc(s.note||"فاتورة")} • استحقاق: ${s.due||"—"}</div></div>
+            <strong style="color:${s.paid?"var(--ok)":"var(--warn)"}">${Number(s.amount).toLocaleString()} دج</strong>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn ${s.paid?"btn-ok":"btn-warn"} btn-sm" style="flex:1" onclick="toggleSupplierPaid('${s.id}')">${s.paid?"✅ مدفوعة":"⏳ قيد الدفع"}</button>
+            <button class="btn btn-bad btn-sm" onclick="deleteSupplier('${s.id}')">🗑️</button>
+          </div>
+        </div>`).join("") : `<div class="empty">لا توجد فواتير موردين.</div>`;
+    }
+
+    // Workers & Debts & Bonuses
+    async function addWorker() {
+      const name=$("wName").value.trim(), role=$("wRole").value.trim()||"عامل", startDate=$("wStartDate").value, type=$("wType").value, wage=Number($("wWage").value), phone=($("wPhone")?.value||"").trim();
+      if(!name||!wage) return alert("أدخل اسم العامل والأجر.");
+      state.workers.push({ id:"w_"+Date.now(), name, role, startDate, type, wage, phone });
+      await persist(); $("wName").value=""; $("wWage").value=""; if($("wPhone"))$("wPhone").value="";
+      notify(`تمت إضافة ${name}`); renderAll();
+    }
+    async function editWorkerWage(id) {
+      const w=state.workers.find(x=>x.id===id); if(!w)return;
+      const v=prompt(`تعديل أجر ${w.name}:`, w.wage); if(v===null)return;
+      const n=Number(v); if(isNaN(n)||n<=0)return; w.wage=n; await persist(); renderAll();
+    }
+    async function deleteWorker(id) {
+      if(!confirm("حذف العامل وجميع بياناته؟"))return;
+      state.workers=state.workers.filter(w=>w.id!==id); state.debts=state.debts.filter(d=>d.workerId!==id);
+      state.bonuses=(state.bonuses||[]).filter(b=>b.workerId!==id);
+      Object.keys(state.attendance).forEach(dt=>delete state.attendance[dt][id]);
+      await persist(); renderAll();
+    }
+    async function addWorkerDebt() {
+      const workerId=$("debtWorker").value, kind=$("debtKind").value, amount=Number($("debtAmount").value), date=$("debtDate").value, note=$("debtNote").value.trim();
+      if(!workerId||!amount||!date) return alert("أكمل البيانات.");
+      if(!(await ensureMonthOpen(date.slice(0,7)))) return;
+      if(kind==="bonus") { state.bonuses.push({ id:"b_"+Date.now(), workerId, amount, date, time:nowTime(), note }); notify(`تمت إضافة مكافأة: ${amount.toLocaleString()} دج ⭐`); }
+      else {
+        state.debts.push({ id:"d_"+Date.now(), workerId, amount, date, time:nowTime(), note });
+        const w = state.workers.find(x=>x.id===workerId);
+        if(w && w.type==="monthly") {
+          const mDebts = state.debts.filter(d=>d.workerId===workerId && (d.date||"").startsWith(date.slice(0,7))).reduce((s,d)=>s+Number(d.amount),0);
+          if(mDebts > w.wage*0.5) notify(`تنبيه: ديون ${w.name} تجاوزت 50% من راتبه!`, "limit");
+          else notify(`تم تسجيل دين: ${amount.toLocaleString()} دج`, "debt");
+        }
+      }
+      await persist(); $("debtAmount").value=""; $("debtNote").value=""; renderAll();
+    }
+    async function deleteWorkerDebt(id, wid) {
+      if(!confirm("حذف السجل؟"))return;
+      state.debts=state.debts.filter(d=>d.id!==id); await persist(); renderAll(); if(wid)openWorkerDebts(wid);
+    }
+    function openWorkerDebts(id) {
+      const w=state.workers.find(x=>x.id===id); if(!w)return;
+      const list=state.debts.filter(d=>d.workerId===id).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+      const total=list.reduce((s,d)=>s+Number(d.amount),0);
+      $("slipContent").innerHTML = `
+        <div class="slip-head"><div><strong>سجل ديون: ${esc(w.name)}</strong></div><strong style="color:#b91c1c;">${total.toLocaleString()} دج</strong></div>
+        <table class="slip-table"><thead><tr><th>التاريخ</th><th>السبب</th><th>المبلغ</th><th class="no-print">حذف</th></tr></thead>
+        <tbody>${list.map(d=>`<tr><td>${d.date}</td><td>${esc(d.note||"—")}</td><td>${Number(d.amount).toLocaleString()}</td><td class="no-print"><button class="del-row-btn" onclick="deleteWorkerDebt('${d.id}','${w.id}')">حذف</button></td></tr>`).join("")||"<tr><td colspan='4'>لا توجد ديون</td></tr>"}</tbody></table>
+        <div style="display:flex;gap:8px;margin-top:14px;" class="no-print"><button class="btn btn-ghost" style="flex:1" onclick="closeSlip()">إغلاق</button><button class="btn btn-accent" style="flex:1" onclick="window.print()">🖨️ طباعة</button></div>`;
+      $("slipModal").classList.add("open");
+    }
+
+    // Clients
+    function setClientFilter(f) { clientFilter=f; ["all","debt","over","late"].forEach(k=>$("cf-"+k).classList.toggle("active",k===f)); renderClients(); }
+    const calcClient = id => {
+      let credit=0, paid=0, lastDate="";
+      state.clientTx.filter(t=>t.clientId===id).forEach(t=>{
+        if(t.type==="credit") credit+=Number(t.amount); else paid+=Number(t.amount);
+        if(!lastDate || t.date>lastDate) lastDate=t.date;
+      });
+      return { credit, paid, balance:credit-paid, lastDate };
+    };
+    async function addClient() {
+      const name=$("cName").value.trim(), phone=$("cPhone").value.trim(), creditLimit=Math.max(0,Number($("cLimit").value||0));
+      if(!name) return alert("أدخل اسم الزبون.");
+      state.clients.push({ id:"c_"+Date.now(), name, phone, creditLimit });
+      await persist(); $("cName").value=""; $("cPhone").value=""; notify(`تمت إضافة ${name}`); renderAll();
+    }
+    async function deleteClient(id) {
+      if(!confirm("حذف الزبون؟"))return;
+      state.clients=state.clients.filter(c=>c.id!==id); state.clientTx=state.clientTx.filter(t=>t.clientId!==id);
+      await persist(); renderAll();
+    }
+    async function editClientLimit(id) {
+      const c=state.clients.find(x=>x.id===id); if(!c)return;
+      const v=prompt("تعديل السقف:", c.creditLimit??10000); if(v===null)return;
+      const n=Number(v); if(isNaN(n)||n<0)return; c.creditLimit=n; await persist(); renderAll();
+    }
+    async function addClientTx() {
+      const clientId=$("txClient").value, type=$("txType").value, amount=Number($("txAmount").value), date=$("txDate").value, note=$("txNote").value.trim();
+      const client=state.clients.find(c=>c.id===clientId);
+      if(!client||!amount||!date) return alert("أكمل البيانات.");
+      const nextBal=calcClient(clientId).balance+(type==="credit"?amount:-amount), lim=Number(client.creditLimit||0);
+      if(type==="credit"&&lim>0&&nextBal>lim) { notify(`تجاوز السقف لـ ${client.name}!`,"limit"); if(!confirm(`الرصيد سيصبح ${nextBal.toLocaleString()} دج. متابعة؟`))return; }
+      const tx = { id:"ctx_"+Date.now(), clientId, type, amount, date, time:nowTime(), note };
+      state.clientTx.push(tx);
+      await persist(); $("txAmount").value=""; $("txNote").value="";
+      if(type==="payment") openReceiptModal(client, tx);
+      else notify(`تم تسجيل دين: ${amount.toLocaleString()} دج`, "debt");
+      renderAll();
+    }
+    function openReceiptModal(client, tx) {
+      const b = calcClient(client.id);
+      $("slipContent").innerHTML = `
+        <div class="slip-head"><div><strong>${esc(state.settings.shopName)}</strong><br/><small>🧾 وصل استلام دفعة (Reçu)</small></div><small>${tx.date}</small></div>
+        <div style="font-size:.92rem;line-height:1.9;">
+          <strong>الزبون:</strong> ${esc(client.name)}<br/>
+          <strong>المبلغ المسدّد:</strong> <span style="color:#15803d;font-weight:900;">${Number(tx.amount).toLocaleString()} دج</span><br/>
+          <strong>الرصيد المتبقي:</strong> ${b.balance.toLocaleString()} دج
+        </div>
+        <div style="display:flex;gap:8px;margin-top:16px;" class="no-print">
+          <button class="btn btn-ghost" style="flex:1" onclick="closeSlip()">إغلاق</button>
+          <button class="btn btn-wa" style="flex:1" onclick="openWhatsApp('${esc(client.phone||"")}','🧾 وصل استلام من ${esc(state.settings.shopName)}\\nالزبون: ${esc(client.name)}\\nالمبلغ المسدد: ${Number(tx.amount).toLocaleString()} دج\\nالرصيد المتبقي: ${b.balance.toLocaleString()} دج\\nالتاريخ: ${tx.date}')">💬 واتساب</button>
+          <button class="btn btn-accent" style="flex:1" onclick="window.print()">🖨️ طباعة</button>
+        </div>`;
+      $("slipModal").classList.add("open");
+    }
+    function openSlip(id) {
+      const ym=$("monthPicker").value, w=state.workers.find(x=>x.id===id); if(!w)return;
+      const c=calcWorkerMonth(w, ym);
+      $("slipContent").innerHTML = `
+        <div class="slip-head"><div><strong>${esc(state.settings.shopName)}</strong><br/><small>Fiche de Paie • ${ym}</small></div><small>${esc(w.name)}</small></div>
+        <table class="slip-table"><thead><tr><th>البيان</th><th>القيمة</th></tr></thead><tbody>
+          <tr><td>الحضور / عطلة / نصف</td><td>${c.P} / ${c.L} / ${c.H}</td></tr>
+          <tr><td>الغيابات</td><td>${c.A} يوم</td></tr>
+          <tr><td>الأجر الخام</td><td>${c.gross.toLocaleString()} دج</td></tr>
+          <tr><td>المكافآت (+)</td><td style="color:#15803d;font-weight:700;">+ ${c.bonuses.toLocaleString()} دج</td></tr>
+          <tr><td>الديون (-)</td><td style="color:#b91c1c;font-weight:700;">- ${c.debts.toLocaleString()} دج</td></tr>
+        </tbody></table>
+        <div class="slip-total"><span>الصافي للدفع</span><span>${c.net.toLocaleString()} دج</span></div>
+        <div style="display:flex;gap:8px;margin-top:14px;" class="no-print">
+          <button class="btn btn-ghost" style="flex:1" onclick="closeSlip()">إغلاق</button>
+          <button class="btn btn-wa" style="flex:1" onclick="sendWorkerSlipWhatsApp('${w.id}')">💬 واتساب</button>
+          <button class="btn btn-accent" style="flex:1" onclick="window.print()">🖨️ طباعة</button>
+        </div>`;
+      $("slipModal").classList.add("open");
+    }
+    function openClientStatement(id) {
+      const c=state.clients.find(x=>x.id===id); if(!c)return;
+      const b=calcClient(id);
+      const list=state.clientTx.filter(t=>t.clientId===id).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+      $("slipContent").innerHTML = `
+        <div class="slip-head"><div><strong>${esc(c.name)}</strong><br/><small>${esc(c.phone||"")}</small></div><strong>${b.balance.toLocaleString()} دج</strong></div>
+        <table class="slip-table"><thead><tr><th>التاريخ</th><th>النوع</th><th>المبلغ</th><th class="no-print">حذف</th></tr></thead>
+        <tbody>${list.map(t=>`<tr><td>${t.date}</td><td>${t.type==="credit"?"دين +":"تسديد -"}</td><td>${Number(t.amount).toLocaleString()}</td><td class="no-print"><button class="del-row-btn" onclick="deleteClientTx('${t.id}','${c.id}')">حذف</button></td></tr>`).join("")||"<tr><td colspan='4'>لا توجد عمليات</td></tr>"}</tbody></table>
+        <div style="display:flex;gap:8px;margin-top:14px;" class="no-print"><button class="btn btn-ghost" style="flex:1" onclick="closeSlip()">إغلاق</button><button class="btn btn-wa" style="flex:1" onclick="sendClientWhatsApp('${c.id}')">💬 واتساب</button><button class="btn btn-accent" style="flex:1" onclick="window.print()">🖨️ طباعة</button></div>`;
+      $("slipModal").classList.add("open");
+    }
+    async function deleteClientTx(txId, cid) {
+      if(!confirm("حذف العملية؟"))return;
+      state.clientTx=state.clientTx.filter(t=>t.id!==txId); await persist(); renderAll(); openClientStatement(cid);
+    }
+    const closeSlip = () => $("slipModal").classList.remove("open");
+
+    function formatWhatsAppPhone(raw) {
+      let d=String(raw||"").replace(/[^\d]/g,""); if(!d)return"";
+      if(d.startsWith("00"))d=d.slice(2); else if(d.startsWith("0")&&(d.length===9||d.length===10))d="213"+d.slice(1);
+      return d;
+    }
+    function openWhatsApp(phone, text) {
+      const n=formatWhatsAppPhone(phone);
+      window.open(n?`https://wa.me/${n}?text=${encodeURIComponent(text)}`:`https://wa.me/?text=${encodeURIComponent(text)}`,"_blank","noopener");
+    }
+    function sendClientWhatsApp(id) {
+      const c=state.clients.find(x=>x.id===id); if(!c)return;
+      const b=calcClient(id);
+      openWhatsApp(c.phone, `🏪 *${state.settings.shopName}*\nتذكير بكشف حساب: *${c.name}*\n💰 الرصيد المتبقي: *${b.balance.toLocaleString()} دج*\nشكراً لتعاملكم معنا 🌹`);
+    }
+    function sendWorkerSlipWhatsApp(id) {
+      const ym=$("monthPicker").value, w=state.workers.find(x=>x.id===id); if(!w)return;
+      const c=calcWorkerMonth(w, ym);
+      openWhatsApp(w.phone, `🏪 *${state.settings.shopName}*\nكشف راتب: *${w.name}* (${ym})\n✅ الحضور: ${c.P} | ❌ الغياب: ${c.A}\n💵 الخام: ${c.gross.toLocaleString()} | ⭐ مكافأة: ${c.bonuses.toLocaleString()} | 💸 ديون: ${c.debts.toLocaleString()}\n💰 *الصافي: ${c.net.toLocaleString()} دج*`);
+    }
+
+    // Settings / Backup
+    function uploadLogo(e) { const f=e.target.files[0]; if(!f)return; const r=new FileReader(); r.onload=()=>{state.settings.logo=r.result;applyBrand();}; r.readAsDataURL(f); }
+    async function saveSettings() { state.settings.shopName=$("cfgName").value.trim()||"سوبيرات أبو عبيدة"; state.settings.address=$("cfgAddr").value.trim(); await persist(); applyBrand(); notify("تم حفظ الهوية"); }
+    function applyBrand() {
+      $("headerShopName").textContent = state.settings.shopName;
+      $("headerShopSub").textContent = state.settings.address || "v8 • الإدارة الذكية 2027";
+      $("headerLogo").innerHTML = state.settings.logo ? `<img src="${state.settings.logo}" />` : "أع";
+      $("cfgName").value = state.settings.shopName; $("cfgAddr").value = state.settings.address;
+      document.body.dataset.theme = state.theme || "dark";
+      $("themeBtn").textContent = THEME_ICON[state.theme || "dark"];
+      $("soundBtn").textContent = state.sound ? "🔔" : "🔕";
+      renderPinStatus();
+    }
+    function exportCSV() {
+      const ym=$("monthPicker").value, rows=[["العامل","حضور","غياب","الخام","مكافأة","الديون","الصافي"]];
+      state.workers.forEach(w=>{const c=calcWorkerMonth(w,ym);rows.push([w.name,c.P+c.L,c.A,c.gross,c.bonuses,c.debts,c.net]);});
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob(["\uFEFF"+rows.map(r=>r.join(",")).join("\n")],{type:"text/csv"})); a.download=`rh_${ym}.csv`; a.click();
+    }
+    function exportBackup() {
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"})); a.download=`backup_v8_${new Date().toISOString().slice(0,10)}.json`; a.click();
+    }
+    function importBackup(e) {
+      const f=e.target.files[0]; if(!f)return; const r=new FileReader();
+      r.onload=async()=>{ try { state={...state,...JSON.parse(r.result)}; await persist(); applyBrand(); renderAll(); notify("تم الاستيراد بنجاح"); } catch { alert("ملف غير صالح"); } };
+      r.readAsText(f);
+    }
+
+    // Renderers
+    function renderHome() {
+      const ym=$("monthPicker").value; $("homeMonthLabel").textContent=ym;
+      const isClosed=isMonthClosed(ym);
+      $("monthStatusBadge").textContent=isClosed?"مغلق 🔒":"نشط"; $("monthStatusBadge").classList.toggle("closed",isClosed);
+      $("closedBannerMonth").textContent=ym; $("closedMonthBanner").classList.toggle("show",isClosed);
+      let sP=0,sA=0,sN=0;
+      $("payrollList").innerHTML = state.workers.length ? "" : `<div class="empty">لا يوجد عمال بعد.</div>`;
+      state.workers.forEach(w=>{
+        const c=calcWorkerMonth(w,ym); sP+=c.P+c.L; sA+=c.A; sN+=c.net;
+        $("payrollList").innerHTML += `
+          <div class="item-card">
+            <div class="item-row">
+              <div><div class="item-name">${esc(w.name)}</div><div class="item-meta">${esc(w.role)} • ${seniority(w.startDate)}</div></div>
+              <div style="text-align:left;"><div style="color:var(--accent);font-weight:900;font-size:1.06rem;">${c.net.toLocaleString()} دج</div><div class="item-meta">صافي الشهر</div></div>
+            </div>
+            <div class="chips">
+              <span class="chip chip-ok">✅ ${c.P+c.L+c.H*0.5}</span>
+              <span class="chip chip-bad">❌ ${c.A}</span>
+              ${c.bonuses?`<span class="chip chip-info">⭐ +${c.bonuses.toLocaleString()}</span>`:""}
+              <span class="chip chip-warn">💸 -${c.debts.toLocaleString()}</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-accent btn-sm" style="flex:2" onclick="openSlip('${w.id}')">🧾 Fiche</button>
+              <button class="btn btn-wa btn-sm" style="flex:1" onclick="sendWorkerSlipWhatsApp('${w.id}')">💬 واتساب</button>
+              <button class="btn btn-ghost btn-sm" style="flex:1" onclick="openWorkerDebts('${w.id}')">📜 الديون</button>
+            </div>
+          </div>`;
+      });
+      const csNet = (state.caisse||[]).filter(x=>(x.date||"").startsWith(ym)).reduce((s,x)=>s+(x.type==="in"?Number(x.amount):-Number(x.amount)),0);
+      $("kpiPresent").textContent=sP; $("kpiAbsent").textContent=sA; $("kpiNet").textContent=sN.toLocaleString()+" دج";
+      $("kpiClientsDebt").textContent=state.clients.reduce((s,c)=>s+Math.max(0,calcClient(c.id).balance),0).toLocaleString()+" دج";
+      $("kpiCashNet").textContent=csNet.toLocaleString()+" دج"; $("kpiCashNet").style.color=csNet>=0?"var(--ok)":"var(--bad)";
+    }
+
+    function renderPointage() {
+      const d=$("pointageDate").value;
+      $("pointageList").innerHTML = state.workers.length ? "" : `<div class="empty">أضف عمالاً أولاً.</div>`;
+      state.workers.forEach(w=>{
+        const cur=state.attendance[d]?.[w.id]||"";
+        $("pointageList").innerHTML += `
+          <div class="item-card">
+            <div class="item-row">
+              <div><div class="item-name">${esc(w.name)}</div><div class="item-meta">${esc(w.role)}</div></div>
+              <span class="chip ${cur==='P'?'chip-ok':cur==='A'?'chip-bad':cur==='H'?'chip-warn':cur==='L'?'chip-info':'chip-accent'}">${cur==='P'?'حاضر':cur==='H'?'نصف':cur==='A'?'غائب':cur==='L'?'عطلة':'—'}</span>
+            </div>
+            <div class="att-actions">
+              <button class="att-btn ${cur==='P'?'active-P':''}" onclick="setAttendance('${w.id}','P')"><span>✅</span><span>حاضر</span></button>
+              <button class="att-btn ${cur==='H'?'active-H':''}" onclick="setAttendance('${w.id}','H')"><span>🌓</span><span>نصف</span></button>
+              <button class="att-btn ${cur==='A'?'active-A':''}" onclick="setAttendance('${w.id}','A')"><span>❌</span><span>غائب</span></button>
+              <button class="att-btn ${cur==='L'?'active-L':''}" onclick="setAttendance('${w.id}','L')"><span>🏖️</span><span>عطلة</span></button>
+            </div>
+          </div>`;
+      });
+    }
+
+    function renderClients() {
+      $("txClient").innerHTML = state.clients.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+      const q=($("clientSearch").value||"").trim().toLowerCase();
+      const todayMs=Date.now();
+      let list=state.clients.filter(c=>c.name.toLowerCase().includes(q)||(c.phone||"").toLowerCase().includes(q));
+      if(clientFilter==="debt") list=list.filter(c=>calcClient(c.id).balance>0);
+      if(clientFilter==="over") list=list.filter(c=>{const b=calcClient(c.id).balance,l=Number(c.creditLimit||0);return l>0&&b>l;});
+      if(clientFilter==="late") list=list.filter(c=>{const x=calcClient(c.id);return x.balance>0 && x.lastDate && (todayMs-new Date(x.lastDate).getTime())>30*86400000;});
+      $("clientsList").innerHTML = list.length ? "" : `<div class="empty">لا توجد نتائج.</div>`;
+      list.forEach(c=>{
+        const b=calcClient(c.id), lim=Number(c.creditLimit||0), over=lim>0&&b.balance>lim;
+        const pct=lim>0?Math.min(100,Math.round(Math.max(0,b.balance)/lim*100)):0;
+        $("clientsList").innerHTML += `
+          <div class="item-card">
+            <div class="item-row">
+              <div><div class="item-name">${esc(c.name)}</div><div class="item-meta">${esc(c.phone||"بدون هاتف")} • السقف: ${lim?lim.toLocaleString():"—"}</div></div>
+              <strong style="color:${over?"var(--bad)":"var(--text)"}">${b.balance.toLocaleString()} دج</strong>
+            </div>
+            ${lim?`<div class="limit-bar"><div class="limit-fill" style="width:${pct}%;background:${over?"var(--bad)":pct>=80?"var(--warn)":"var(--ok)"}"></div></div>`:""}
+            <div style="display:flex;gap:6px;">
+              <button class="btn btn-ghost btn-sm" style="flex:2" onclick="openClientStatement('${c.id}')">📒 التفاصيل</button>
+              <button class="btn btn-wa btn-sm" style="flex:1" onclick="sendClientWhatsApp('${c.id}')">💬 واتساب</button>
+              <button class="btn btn-ghost btn-sm" onclick="editClientLimit('${c.id}')">✏️</button>
+              <button class="btn btn-bad btn-sm" onclick="deleteClient('${c.id}')">🗑️</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    function syncWorkerFilters() {
+      const opts = `<option value="all">👷 كل العمال</option>` + state.workers.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join("");
+      ["matrixWorkerFilter","logWorkerFilter"].forEach(id=>{const el=$(id);if(!el)return;const p=el.value||"all";el.innerHTML=opts;el.value=state.workers.some(w=>w.id===p)?p:"all";});
+    }
+
+    function renderWorkers() {
+      const ym=$("monthPicker").value;
+      $("debtWorker").innerHTML = state.workers.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join("");
+      syncWorkerFilters();
+      $("workersList").innerHTML = state.workers.length ? "" : `<div class="empty">لا يوجد عمال.</div>`;
+      state.workers.forEach(w=>{
+        const c=calcWorkerMonth(w,ym);
+        $("workersList").innerHTML += `
+          <div class="item-card">
+            <div class="item-row">
+              <div><div class="item-name">${esc(w.name)}</div><div class="item-meta">${esc(w.role)} • ${Number(w.wage).toLocaleString()} دج</div></div>
+              <div style="display:flex;gap:6px;"><button class="btn btn-ghost btn-sm" onclick="editWorkerWage('${w.id}')">✏️</button><button class="btn btn-bad btn-sm" onclick="deleteWorker('${w.id}')">🗑️</button></div>
+            </div>
+            <button class="btn btn-ghost btn-sm btn-block" onclick="openWorkerDebts('${w.id}')">📜 الديون (الشهر: ${c.debts.toLocaleString()} | الكل: ${c.allDebts.toLocaleString()} دج)</button>
+          </div>`;
+      });
+    }
+
+    function renderClosedMonths() {
+      const keys=Object.keys(state.closedMonths||{}).sort().reverse();
+      $("closedMonthsList").innerHTML = keys.length ? keys.map(ym=>`<div class="item-row" style="padding:8px 0;border-bottom:1px solid var(--border);"><span>📅 ${ym}</span><button class="btn btn-warn btn-sm" onclick="reopenMonth('${ym}')">🔓 فتح</button></div>`).join("") : `<div class="item-meta">لا توجد شهور مغلقة.</div>`;
+    }
+
+    function renderAll() {
+      syncWorkerFilters(); renderHome(); renderPointage(); renderCaisse();
+      if(activeAttTab==="matrix") renderAttendanceMatrix();
+      if(activeAttTab==="log") renderAttendanceLog();
+      renderClients(); renderWorkers(); renderClosedMonths();
+    }
+
+    (async function init() {
+      const today=new Date().toISOString().slice(0,10), ym=today.slice(0,7);
+      $("monthPicker").value=ym; $("matrixMonthPicker").value=ym; if($("logMonthPicker"))$("logMonthPicker").value=ym;
+      $("pointageDate").value=today; $("debtDate").value=today; $("txDate").value=today; $("wStartDate").value=today; $("csDate").value=today; $("spDue").value=today;
+      await openDB();
+      let saved=await dbGet("state");
+      if(!saved){ try{const raw=localStorage.getItem(LS_KEY); if(raw)saved=JSON.parse(raw);}catch{} }
+      if(saved){
+        state={...state,...saved,closedMonths:saved.closedMonths||{},attendanceMeta:saved.attendanceMeta||{},bonuses:saved.bonuses||[],caisse:saved.caisse||[],suppliers:saved.suppliers||[],settings:{...state.settings,...(saved.settings||{})}};
+      }
+      if(!state.lastActiveMonth){ state.lastActiveMonth=ym; await dbSet("state",state); }
+      applyBrand(); renderAll();
+      if(state.pinCode) showPinOverlay();
+      cloudSyncPull(false);
+    })();
+  </script>
+</body>
+</html>
